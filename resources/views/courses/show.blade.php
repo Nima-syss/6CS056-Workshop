@@ -14,7 +14,7 @@
         <hr>
 
         <p><strong>Description:</strong></p>
-        <p>{{ $course->description }}</p>
+        <p>{{ $course->description ?? 'No description provided' }}</p>
 
         <p><strong>Duration:</strong> {{ $course->duration }} weeks</p>
 

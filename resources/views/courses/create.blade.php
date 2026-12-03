@@ -23,7 +23,7 @@
     <div class="mb-3">
         <label class="form-label">Description</label>
         <textarea name="description" class="form-control"
-                  rows="4" required>{{ old('description') }}</textarea>
+                  rows="4">{{ old('description') }}</textarea>
         @error('description')
             <div class="text-danger">{{ $message }}</div>
         @enderror
