@@ -10,18 +10,47 @@
 </head>
 <body class="bg-light">
 
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('students.index') }}">
+        <a class="navbar-brand" href="/">
             Training Institute
         </a>
 
-        <div class="navbar-nav">
-            <a class="nav-link" href="{{ route('students.index') }}">Students</a>
-            <a class="nav-link" href="{{ route('courses.index') }}">Courses</a>
+        <div class="navbar-nav ms-auto">
+
+            @guest
+                <a class="nav-link" href="{{ route('register') }}">
+                    Register
+                </a>
+
+                <a class="nav-link" href="{{ route('login') }}">
+                    Login
+                </a>
+            @endguest
+
+            @auth
+                <a class="nav-link" href="{{ route('courses.index') }}">
+                    Courses
+                </a>
+
+                <a class="nav-link" href="{{ route('students.index') }}">
+                    Students
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+
+                    <button type="submit" class="nav-link btn btn-link">
+                        Log Out
+                    </button>
+                </form>
+            @endauth
+
         </div>
     </div>
 </nav>
+
 
 <main class="container py-4">
 
