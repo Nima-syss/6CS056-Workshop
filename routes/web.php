@@ -20,7 +20,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.submit');
 
-    // Register
+   // Register
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
@@ -29,31 +29,20 @@ Route::middleware('guest')->group(function () {
 
 });
 
+
 // Authenticated routes
-Route::middleware('auth')->group(function () {
+    Route::middleware('auth')->group(function () {
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Courses accessible to both admins and students
-    Route::get('/courses', [CourseController::class, 'index'])
-        ->name('courses.index');
+    // Course CRUD for authenticated users
+    Route::resource('courses', CourseController::class);
 
-    Route::get('/courses/{course}', [CourseController::class, 'show'])
-    ->whereNumber('course')
-    ->name('courses.show');
-
-    // Admin-only routes
+    // Admin-only Student CRUD
     Route::middleware('role:admin')->group(function () {
-
-        // Student CRUD
         Route::resource('students', StudentController::class);
-
-        // Course management (excluding index and show)
-        Route::resource('courses', CourseController::class)
-            ->except(['index', 'show']);
-
     });
 
 });
