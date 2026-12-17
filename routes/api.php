@@ -3,4 +3,5 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\StudentController;
 
-Route::apiResource('students', StudentController::class);
+Route::apiResource('students', StudentController::class)
+    ->names('api.students');
